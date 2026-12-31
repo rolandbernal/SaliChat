@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: salichat
+  datasource:
+    url: ${CHAT_DB_URL:jdbc:h2:file:./data/chatdb;DB_CLOSE_ON_EXIT=FALSE}
+    driver-class-name: org.h2.Driver
+    username: ${CHAT_DB_USERNAME:sa}
+    password: ${CHAT_DB_PASSWORD:}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  jwt:
+    # Override with CHAT_JWT_SECRET in production. Must be at least 32 bytes for HS256.
+    secret: ${CHAT_JWT_SECRET:change-me-in-production-use-a-long-random-secret-at-least-32-bytes}
+    expiration-ms: ${CHAT_JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    org.springframework.web.socket: INFO

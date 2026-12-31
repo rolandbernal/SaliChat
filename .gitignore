@@ -1,0 +1,22 @@
+# Build output
+target/
+!.mvn/wrapper/maven-wrapper.jar
+
+# Local H2 database files
+data/
+*.db
+*.mv.db
+*.trace.db
+
+# IDE / editor
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS / logs
+.DS_Store
+Thumbs.db
+*.log
