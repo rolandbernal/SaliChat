@@ -300,15 +300,80 @@ input:focus {
     font-size: 0.84rem;
 }
 
-.field > span {
+.field > span,
+.field > .field-label {
     font-weight: 600;
     padding-left: 2px;
+}
+
+.field-label {
+    cursor: pointer;
 }
 
 .field em {
     font-style: normal;
     font-weight: 400;
     opacity: 0.7;
+}
+
+.password-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-wrap input {
+    padding-right: 46px;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 6px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: #a3adc4;
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.password-toggle:hover {
+    color: var(--text);
+    background: var(--panel-3);
+}
+
+/* "Lit" state: the eye glows while the password is being shown. */
+.password-toggle[aria-pressed="true"] {
+    color: #ffffff;
+    background: rgba(124, 108, 255, 0.24);
+    box-shadow: 0 0 0 1px rgba(124, 108, 255, 0.55), 0 0 14px rgba(124, 108, 255, 0.4);
+}
+
+.password-toggle[aria-pressed="true"]:hover {
+    color: #ffffff;
+    background: rgba(124, 108, 255, 0.32);
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid rgba(124, 108, 255, 0.7);
+    outline-offset: 1px;
+}
+
+.password-toggle svg {
+    display: block;
+    width: 19px;
+    height: 19px;
+    pointer-events: none;
+}
+
+.password-toggle svg.is-hidden {
+    display: none;
 }
 
 #auth-submit {

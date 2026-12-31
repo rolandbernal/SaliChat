@@ -606,14 +606,27 @@
     }
 
     // ---------------------------------------------------------------- Auth & session
+    function setPasswordVisibility(visible) {
+        const input = $("auth-password");
+        const toggle = $("toggle-password");
+        input.type = visible ? "text" : "password";
+        toggle.setAttribute("aria-pressed", String(visible));
+        toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
+        toggle.title = visible ? "Hide password" : "Show password";
+        // When the password is visible, show the open eye in its "lit" state; otherwise show the crossed eye.
+        toggle.querySelector(".icon-eye").classList.toggle("is-hidden", !visible);
+        toggle.querySelector(".icon-eye-off").classList.toggle("is-hidden", visible);
+    }
+
     function setAuthMode(mode) {
         state.authMode = mode;
         $("tab-login").classList.toggle("active", mode === "login");
         $("tab-register").classList.toggle("active", mode === "register");
         show($("display-name-field"), mode === "register");
-        $("auth-submit").textContent = mode === "login" ? "Log in" : "Create account";
+        $("auth-submit").textContent = mode === "login" ? "Sign in" : "Create account";
         $("auth-password").autocomplete = mode === "login" ? "current-password" : "new-password";
         $("auth-form").reset();
+        setPasswordVisibility(false);
         show($("auth-error"), false);
     }
 
@@ -658,6 +671,7 @@
         localStorage.setItem(TOKEN_KEY, token);
 
         $("auth-form").reset();
+        setPasswordVisibility(false);
         show($("auth-error"), false);
         show($("auth-view"), false);
         show($("app-view"), true);
@@ -719,6 +733,11 @@
         $("tab-login").addEventListener("click", () => setAuthMode("login"));
         $("tab-register").addEventListener("click", () => setAuthMode("register"));
         $("auth-form").addEventListener("submit", handleAuthSubmit);
+        $("toggle-password").addEventListener("click", () => {
+            const showPassword = $("auth-password").type === "password";
+            setPasswordVisibility(showPassword);
+            $("auth-password").focus();
+        });
 
         $("logout-btn").addEventListener("click", logout);
 
