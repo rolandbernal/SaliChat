@@ -613,9 +613,11 @@
         toggle.setAttribute("aria-pressed", String(visible));
         toggle.setAttribute("aria-label", visible ? "Hide password" : "Show password");
         toggle.title = visible ? "Hide password" : "Show password";
-        // When the password is visible, show the open eye in its "lit" state; otherwise show the crossed eye.
+        // When the password is visible, show the open eye; otherwise show the crossed eye.
         toggle.querySelector(".icon-eye").classList.toggle("is-hidden", !visible);
         toggle.querySelector(".icon-eye-off").classList.toggle("is-hidden", visible);
+        // Flip the whole auth page: white while hidden -> black + yellow spotlight when shown.
+        $("auth-view").classList.toggle("spotlight", visible);
     }
 
     function setAuthMode(mode) {
