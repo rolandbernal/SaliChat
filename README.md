@@ -76,17 +76,6 @@ Run the tests:
 .\mvnw.cmd test
 ```
 
-## Configuration
-
-| Environment variable | Default | Purpose |
-|---|---|---|
-| `SERVER_PORT` | `8080` | HTTP port |
-| `CHAT_DB_URL` | `jdbc:h2:file:./data/chatdb;DB_CLOSE_ON_EXIT=FALSE` | JDBC URL |
-| `CHAT_DB_USERNAME` | `sa` | DB username |
-| `CHAT_DB_PASSWORD` | *(empty)* | DB password |
-| `CHAT_JWT_SECRET` | dev placeholder | HS256 signing secret, **must be ≥ 32 bytes**. Override in production! |
-| `CHAT_JWT_EXPIRATION_MS` | `86400000` (24 h) | JWT lifetime |
-
 All settings live in `src/main/resources/application.yml`.
 
 ### Switching to MySQL / PostgreSQL
