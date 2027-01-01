@@ -31,6 +31,19 @@ A small but complete real-time chat system: **Spring Boot + WebSocket/STOMP + JW
 | Build | Maven (wrapper included) |
 | Frontend | HTML + CSS + vanilla JS |
 
+## 
+<img width="1366" height="768" alt="dashwhite1" src="https://github.com/user-attachments/assets/5897b0d2-6c9a-45e0-9a3d-fe38b7857e79" />
+
+## 
+<img width="1366" height="768" alt="dashblack1" src="https://github.com/user-attachments/assets/c9963fb7-8424-4efa-b315-2012bf441610" />
+
+## 
+<img width="1366" height="768" alt="room1" src="https://github.com/user-attachments/assets/54a6ad05-d596-4e1b-8e85-2f6f47e5cbfd" />
+
+## 
+<img width="1366" height="768" alt="room2" src="https://github.com/user-attachments/assets/8d877a30-682d-4d84-baed-9789263a3fa5" />
+
+
 ## Quick start
 
 Prerequisites: **JDK 21 or newer** (JDK 26 recommended). Network access on the first run so Maven can download dependencies.
