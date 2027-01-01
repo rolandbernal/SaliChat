@@ -38,7 +38,7 @@ public class SecurityConfig {
                         // Static frontend
                         .requestMatchers("/", "/index.html", "/app.js", "/styles.css",
                                 "/favicon.ico", "/favicon-32.png", "/logo.png", "/apple-touch-icon.png",
-                                "/error").permitAll()
+                                "/wordmark-black.png", "/wordmark-white.png", "/error").permitAll()
                         // Auth endpoints
                         .requestMatchers("/api/auth/**").permitAll()
                         // WebSocket handshake (authenticated at STOMP CONNECT level with JWT)

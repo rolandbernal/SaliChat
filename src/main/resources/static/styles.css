@@ -104,6 +104,39 @@ button, input {
     font-size: 0.8rem;
 }
 
+/* ---------- SaliChat wordmark (image logo text) ---------- */
+.brand-wordmark {
+    margin: 0;
+    line-height: 0;
+}
+
+.brand-wordmark .wordmark {
+    display: block;
+    width: auto;
+    height: 22px;
+}
+
+.brand-lg .brand-wordmark .wordmark {
+    height: 30px;
+}
+
+/* Auth page: black wordmark on the white view, white wordmark when the eye flips to dark */
+#auth-view .brand-wordmark .wordmark-black {
+    display: block;
+}
+
+#auth-view .brand-wordmark .wordmark-white {
+    display: none;
+}
+
+#auth-view.spotlight .brand-wordmark .wordmark-black {
+    display: none;
+}
+
+#auth-view.spotlight .brand-wordmark .wordmark-white {
+    display: block;
+}
+
 .btn {
     border: 0;
     border-radius: 11px;
