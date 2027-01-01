@@ -36,7 +36,7 @@ A small but complete real-time chat system: **Spring Boot + WebSocket/STOMP + JW
 Prerequisites: **JDK 21 or newer** (JDK 26 recommended). Network access on the first run so Maven can download dependencies.
 
 ```powershell
-cd "C:\Users\Ryan Gosling\salichat"
+cd salichat
 .\mvnw.cmd spring-boot:run
 ```
 
