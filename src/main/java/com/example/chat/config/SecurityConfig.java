@@ -36,7 +36,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         // Static frontend
-                        .requestMatchers("/", "/index.html", "/app.js", "/styles.css", "/favicon.ico", "/error").permitAll()
+                        .requestMatchers("/", "/index.html", "/app.js", "/styles.css",
+                                "/favicon.ico", "/favicon-32.png", "/logo.png", "/apple-touch-icon.png",
+                                "/error").permitAll()
                         // Auth endpoints
                         .requestMatchers("/api/auth/**").permitAll()
                         // WebSocket handshake (authenticated at STOMP CONNECT level with JWT)

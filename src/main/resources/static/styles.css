@@ -71,14 +71,11 @@ button, input {
     width: 40px;
     height: 40px;
     flex-shrink: 0;
-    display: grid;
-    place-items: center;
+    display: block;
     border-radius: 12px;
-    background: var(--accent-gradient);
-    color: #fff;
-    font-weight: 800;
-    font-size: 1.15rem;
-    box-shadow: 0 8px 20px rgba(88, 101, 242, 0.35);
+    object-fit: contain;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    user-select: none;
 }
 
 .brand h1 {
@@ -97,7 +94,6 @@ button, input {
     width: 46px;
     height: 46px;
     border-radius: 14px;
-    font-size: 1.35rem;
 }
 
 .brand-lg h1 {
@@ -323,23 +319,23 @@ input:focus {
 }
 
 .password-wrap input {
-    padding-right: 46px;
+    padding-right: 54px;
 }
 
 .password-toggle {
     position: absolute;
     top: 50%;
-    right: 6px;
+    right: 2px;
     transform: translateY(-50%);
     display: grid;
     place-items: center;
-    width: 34px;
-    height: 34px;
+    width: 44px;              /* HIG: 44x44 touch target; centre = 24px from the field's right edge */
+    height: 44px;
     padding: 0;
     color: #a3adc4;
     background: transparent;
     border: 0;
-    border-radius: 9px;
+    border-radius: 12px;
     cursor: pointer;
 }
 
@@ -355,8 +351,8 @@ input:focus {
 
 .password-toggle svg {
     display: block;
-    width: 19px;
-    height: 19px;
+    width: 20px;
+    height: 20px;
     pointer-events: none;
 }
 
@@ -1027,20 +1023,29 @@ input:focus {
     content: "";
     position: absolute;
     top: 50%;
-    /* eye button centre (pupil) is 23px from the field's right edge; the apex sits 3px to the
-       right of the pupil centre — right on the pupil circle — and the beam is painted ABOVE the
-       eye icon (z-index 3) so its sharp tip visibly enters the pupil (the password text sits on
-       z-index 4 so it stays readable over the beam) */
-    right: 20px;
+    /* eye button centre (pupil) is 24px from the field's right edge (44px button at right: 2px);
+       the apex sits 3px to the right of the pupil centre — right on the pupil circle — and the
+       beam is painted ABOVE the eye icon (z-index 3) so its sharp tip visibly enters the pupil
+       (the password text sits on z-index 4 so it stays readable over the beam) */
+    right: 21px;
     width: 1200px;
     height: 196px;
     transform: translateY(-50%);
+    /* Lighting falloff (spotlight feel): pure #ffe600 at the apex (matching the tip overlay),
+       then dimming smoothly with distance until it fades away completely at the wide base.
+       The triangle size and clip-path are unchanged. */
     background: linear-gradient(
         to left,
         #ffe600 0%,
-        #ffe600 82%,
-        rgba(255, 230, 0, 0.75) 93%,
-        rgba(255, 230, 0, 0) 100%
+        #ffe600 8%,
+        rgba(255, 230, 0, 0.92) 12%,
+        rgba(255, 230, 0, 0.78) 20%,
+        rgba(255, 230, 0, 0.6) 30%,
+        rgba(255, 230, 0, 0.44) 40%,
+        rgba(255, 230, 0, 0.29) 50%,
+        rgba(255, 230, 0, 0.17) 60%,
+        rgba(255, 230, 0, 0.07) 72%,
+        rgba(255, 230, 0, 0) 84%
     );
     clip-path: polygon(100% 50%, 0 0, 0 100%);
     filter: drop-shadow(0 0 16px rgba(255, 230, 0, 0.75));
@@ -1063,9 +1068,9 @@ input:focus {
     content: "";
     position: absolute;
     top: 50%;
-    right: 6px;               /* matches the 34px eye button = centred on the pupil */
-    width: 34px;
-    height: 34px;
+    right: 2px;               /* matches the 44px eye button = centred on the pupil */
+    width: 44px;
+    height: 44px;
     transform: translateY(-50%);
     border-radius: 50%;
     background: radial-gradient(
@@ -1138,9 +1143,9 @@ input:focus {
     content: "";
     position: absolute;
     top: 50%;
-    right: 14px;              /* apex = button centre + 3px = same point as the main beam's apex */
-    width: 26px;              /* reaches 6px past the button's left edge to overlap the main beam */
-    height: 4.3px;            /* matches the main beam's thickness 26px from its apex */
+    right: 19px;              /* apex = button centre (22px) + 3px = same point as the main beam's apex */
+    width: 31px;              /* reaches 6px past the button's left edge to overlap the main beam */
+    height: 5.06px;           /* matches the main beam's thickness 31px from its apex */
     transform: translateY(-50%);
     background: #ffe600;
     clip-path: polygon(100% 50%, 0 0, 0 100%);
@@ -1152,5 +1157,602 @@ input:focus {
     #auth-view.spotlight .password-wrap::before {
         width: 600px;
         height: 120px;
+    }
+
+    #auth-view.spotlight .password-toggle::before {
+        height: 6.2px;        /* matches the steeper 600x120 beam on small screens */
+    }
+}
+
+/* =====================================================================
+   Apple Human Interface Guidelines (HIG) design pass
+   - SF-first system typography & Apple-style hierarchy/tracking
+   - 8-pt spacing rhythm, generous 44-52px touch targets (the eye button
+     is now 44x44 with the beam geometry re-centred on the pupil)
+   - layered translucent materials for sidebar / chat / toast
+   - restrained dark palette; brand purple + spotlight yellow preserved
+   - focus-visible rings, reduced-motion support, safe-area insets
+   ===================================================================== */
+
+:root {
+    --font-system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+        "Segoe UI Variable", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --bg: #000000;
+    --panel: #1c1c1e;
+    --panel-2: #1c1c1e;
+    --panel-3: #2c2c2e;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --text: #f5f5f7;
+    --muted: rgba(235, 235, 245, 0.6);
+    --accent: #7c6cff;
+    --accent-2: #64d2ff;
+    --accent-gradient: linear-gradient(135deg, #7c6cff, #5e8bff);
+    --danger: #ff453a;
+    --success: #30d158;
+    --warning: #ffd60a;
+    --shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+body {
+    font-family: var(--font-system);
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
+    background:
+        radial-gradient(900px 520px at 12% -12%, rgba(124, 108, 255, 0.16), transparent 62%),
+        radial-gradient(760px 480px at 100% 112%, rgba(100, 210, 255, 0.08), transparent 62%),
+        var(--bg);
+}
+
+::selection {
+    background: rgba(124, 108, 255, 0.4);
+}
+
+/* ---------- Typography ---------- */
+.brand h1 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.022em;
+}
+
+.brand p {
+    font-size: 0.78rem;
+}
+
+.brand-mark {
+    border-radius: 13px;
+}
+
+.brand-lg .brand-mark {
+    width: 48px;
+    height: 48px;
+    border-radius: 15px;
+}
+
+.brand-lg h1 {
+    font-size: 1.65rem;
+    letter-spacing: -0.028em;
+}
+
+.brand-lg p {
+    font-size: 0.82rem;
+}
+
+/* ---------- Controls: 44px+ touch targets ---------- */
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+    min-height: 44px;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 590;
+    letter-spacing: -0.006em;
+    transition: transform 0.12s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+.btn-primary {
+    box-shadow: 0 8px 22px rgba(88, 101, 242, 0.32);
+}
+
+.btn-block {
+    min-height: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 14px;
+}
+
+.btn-sm {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+    border-radius: 10px;
+}
+
+button:focus-visible,
+.btn:focus-visible,
+.tab:focus-visible,
+.room-item:focus-visible {
+    outline: 2px solid rgba(124, 108, 255, 0.9);
+    outline-offset: 2px;
+}
+
+input {
+    min-height: 44px;
+    padding: 11px 14px;
+    font-size: 1rem;
+    border-radius: 12px;
+    background: #1c1c1e;
+    border-color: var(--line);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+input:focus {
+    border-color: rgba(124, 108, 255, 0.8);
+    box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.2);
+}
+
+/* ---------- Auth: Apple-style card, fields & type scale ---------- */
+#auth-view {
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right))
+        max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    --auth-card-bg: #ffffff;
+    --auth-card-border: #e3e7ef;
+    --auth-card-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 12px 32px rgba(15, 23, 42, 0.10), 0 32px 64px rgba(15, 23, 42, 0.06);
+    --auth-input-border: #c6ccd8;
+    --auth-input-placeholder: #8e98ab;
+    --auth-tabs-bg: #f2f2f7;
+    --auth-tabs-border: #e6e9f0;
+    --auth-tab-active-ring: rgba(60, 60, 67, 0.14);
+    --auth-btn-bg: #1c1c1e;
+    --auth-btn-shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 24px rgba(15, 23, 42, 0.16);
+    --auth-error-color: #d70015;
+    --auth-error-bg: rgba(255, 59, 48, 0.08);
+    --auth-error-border: rgba(255, 59, 48, 0.24);
+}
+
+#auth-view.spotlight {
+    --auth-card-bg: #0b0b0d;
+    --auth-card-border: rgba(255, 255, 255, 0.14);
+    --auth-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 64px rgba(0, 0, 0, 0.7);
+    --auth-tabs-bg: #1c1c1e;
+    --auth-tabs-border: rgba(255, 255, 255, 0.14);
+    --auth-tab-active-bg: #2c2c2e;
+    --auth-tab-active-ring: rgba(255, 255, 255, 0.55);
+    --auth-error-color: #ff6961;
+    --auth-error-bg: rgba(255, 69, 58, 0.12);
+    --auth-error-border: rgba(255, 69, 58, 0.32);
+}
+
+#auth-view .auth-card {
+    width: min(432px, 100%);
+    padding: 36px 32px 30px;
+    border-radius: 28px;
+    background: var(--auth-card-bg);
+    border-color: var(--auth-card-border);
+    box-shadow: var(--auth-card-shadow);
+}
+
+#auth-view .brand {
+    gap: 14px;
+    padding: 4px 2px;
+}
+
+#auth-view .tabs {
+    margin: 28px 0 24px;
+    padding: 4px;
+    border-radius: 15px;
+}
+
+#auth-view .tab {
+    min-height: 44px;
+    padding: 11px 12px;
+    border-radius: 11px;
+    font-size: 0.92rem;
+}
+
+#auth-view .field {
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+#auth-view .field > .field-label,
+#auth-view .field > span {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+}
+
+#auth-view input {
+    min-height: 50px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 1rem;
+}
+
+#auth-view input:focus {
+    border-color: var(--auth-input-border);
+    box-shadow: 0 0 0 4px rgba(124, 108, 255, 0.2);
+}
+
+#auth-view .password-wrap input {
+    padding-right: 54px;
+}
+
+#auth-view #auth-submit {
+    margin-top: 8px;
+    min-height: 52px;
+    border-radius: 14px;
+}
+
+#auth-view .credit-auth {
+    margin-top: 22px;
+    padding-top: 16px;
+}
+
+/* ---------- App shell: layered translucent materials ---------- */
+.app-view {
+    gap: 20px;
+    max-width: 1560px;
+    padding: max(20px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+}
+
+.sidebar {
+    width: 312px;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(28, 28, 30, 0.72);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    backdrop-filter: saturate(180%) blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.chat {
+    background: rgba(28, 28, 30, 0.62);
+    -webkit-backdrop-filter: saturate(160%) blur(24px);
+    backdrop-filter: saturate(160%) blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.me {
+    gap: 12px;
+    padding: 10px 12px;
+    background: rgba(44, 44, 46, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+}
+
+.me-info strong {
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.me-info span {
+    font-size: 0.8rem;
+}
+
+.avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 0.82rem;
+    background: linear-gradient(135deg, #5e8bff, #9c6bff);
+}
+
+.avatar-sm {
+    width: 34px;
+    height: 34px;
+    font-size: 0.72rem;
+}
+
+.avatar-accent {
+    background: var(--accent-gradient);
+}
+
+.icon-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 1rem;
+    color: var(--muted);
+}
+
+.icon-btn:hover {
+    color: var(--danger);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.icon-btn svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
+}
+
+.section-head {
+    padding: 6px 4px 0;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: rgba(235, 235, 245, 0.55);
+}
+
+.new-room-form {
+    gap: 10px;
+    padding: 12px;
+    background: rgba(44, 44, 46, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+}
+
+.new-room-form input {
+    min-height: 44px;
+    padding: 10px 12px;
+    font-size: 0.92rem;
+    border-radius: 11px;
+    background: #1c1c1e;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.new-room-actions .btn {
+    flex: 1;
+    min-height: 40px;
+}
+
+.room-list {
+    gap: 4px;
+}
+
+.room-item {
+    min-height: 56px;
+    gap: 3px;
+    padding: 10px 12px;
+    border-radius: 14px;
+}
+
+.room-item:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.room-item.active {
+    background: linear-gradient(135deg, rgba(124, 108, 255, 0.28), rgba(94, 139, 255, 0.16));
+    border-color: rgba(124, 108, 255, 0.5);
+}
+
+.room-item-name {
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+}
+
+.room-item-sub {
+    font-size: 0.8rem;
+}
+
+.badge {
+    padding: 3px 8px;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+    background: rgba(48, 209, 88, 0.15);
+}
+
+.sidebar-foot {
+    padding-top: 14px;
+}
+
+.status {
+    font-size: 0.82rem;
+}
+
+.credit {
+    font-size: 0.78rem;
+}
+
+/* ---------- Chat canvas ---------- */
+.chat-header {
+    padding: 18px 24px;
+    background: rgba(28, 28, 30, 0.55);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chat-header h2 {
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.chat-header .muted {
+    margin-top: 2px;
+    font-size: 0.82rem;
+}
+
+.empty-state {
+    gap: 10px;
+    padding: 48px 32px;
+}
+
+.empty-art {
+    margin-bottom: 10px;
+    font-size: 52px;
+}
+
+.empty-state h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+.empty-state p {
+    max-width: 420px;
+    font-size: 0.98rem;
+    line-height: 1.55;
+}
+
+.messages {
+    gap: 16px;
+    padding: 24px;
+}
+
+.msg {
+    max-width: 74%;
+}
+
+.msg-bubble {
+    padding: 10px 15px;
+    font-size: 0.97rem;
+    line-height: 1.45;
+    background: #2c2c2e;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 6px 20px 20px 20px;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.msg-own .msg-bubble {
+    border-color: transparent;
+    border-radius: 20px 6px 20px 20px;
+    box-shadow: 0 6px 18px rgba(88, 101, 242, 0.28);
+}
+
+.msg-meta {
+    font-size: 0.76rem;
+}
+
+.msg-sender {
+    color: rgba(235, 235, 245, 0.82);
+}
+
+.typing-indicator {
+    height: 26px;
+    padding: 4px 26px 0;
+    font-size: 0.82rem;
+    font-style: normal;
+}
+
+.join-prompt {
+    gap: 16px;
+    padding: 36px;
+    font-size: 0.97rem;
+}
+
+.composer {
+    gap: 10px;
+    padding: 14px 16px;
+    background: rgba(28, 28, 30, 0.65);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.composer input {
+    min-height: 46px;
+    padding: 11px 16px;
+    border-radius: 14px;
+    background: #1c1c1e;
+    font-size: 0.98rem;
+}
+
+.composer .btn {
+    min-height: 46px;
+    padding: 0 22px;
+    border-radius: 14px;
+}
+
+/* ---------- Toast: material pill ---------- */
+.toast {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+    background: rgba(44, 44, 46, 0.92);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- Responsive HIG spacing ---------- */
+@media (max-width: 860px) {
+    .app-view {
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 260px;
+        padding: 16px;
+        border-radius: 20px;
+    }
+
+    .chat {
+        border-radius: 20px;
+    }
+
+    .msg {
+        max-width: 86%;
+    }
+}
+
+@media (max-width: 680px) {
+    .app-view {
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .sidebar {
+        width: 100%;
+        max-height: 44vh;
+        gap: 12px;
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .chat {
+        border-radius: 18px;
+    }
+
+    .messages {
+        padding: 16px;
+    }
+
+    .msg {
+        max-width: 94%;
+    }
+
+    .composer {
+        padding: 12px;
+    }
+
+    #auth-view {
+        padding: 20px 16px;
+    }
+
+    #auth-view .auth-card {
+        padding: 28px 22px 24px;
+        border-radius: 24px;
+    }
+}
+
+/* ---------- Accessibility: reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
     }
 }

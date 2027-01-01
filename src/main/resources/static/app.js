@@ -624,6 +624,8 @@
         state.authMode = mode;
         $("tab-login").classList.toggle("active", mode === "login");
         $("tab-register").classList.toggle("active", mode === "register");
+        $("tab-login").setAttribute("aria-selected", mode === "login" ? "true" : "false");
+        $("tab-register").setAttribute("aria-selected", mode === "register" ? "true" : "false");
         show($("display-name-field"), mode === "register");
         $("auth-submit").textContent = mode === "login" ? "Sign in" : "Create account";
         $("auth-password").autocomplete = mode === "login" ? "current-password" : "new-password";
